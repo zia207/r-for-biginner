@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>R for Beginners</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./01-01-00-getting-started-introduction-r.html" rel="next">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-143bb269a96fa5d0b1e0baf522ed5eae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">R for Beginners</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://sites.google.com/view/r-data-sci-env/home"> <i class="bi bi-house" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/zia207/r-colab"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/zia-ahmed207"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="./zia207@gmail.com"> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><strong>R for Beginners</strong></a></li><li class="breadcrumb-item"><a href="./index.html">Introduction</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><strong>R for Beginners</strong></a></li><li class="breadcrumb-item"><a href="./index.html">Introduction</a></li></ol></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./Image/chapter_logo_01.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./Image/chapter_logo_01.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>R for Beginners</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Getting Started With R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-01-00-getting-started-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-01-01-download-install-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Download and Installation R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-01-02-google-colab-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Run R Code in Google Colab</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-01-03-introduction-to-use-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to using R</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>R Data Import/Export</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-02-00-data-export-import-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Data Import/Export</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-02-01-data-import-export-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Import/Export to/from R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-02-02-readr-data-import-export-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Import and Export with {readr}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-02-03-googlesheets4-read-write-data-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Read/Write with {googlesheets4}</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Data Wrangling in R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-03-00-data-wrangling-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Data Wrangling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-03-01-data-wrangling-dplyr-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Wrangling with {dplyr} and {tidyr}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-03-02-data-wrangling-janitor-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Wrangling with {Janitor}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-03-03-data-wrangling-lubricate-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Wrangling with {lubricate}</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Data Visualization in R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-04-00-data-visualization-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Data Visualization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-04-01-data-visualization-rbase-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simple Exploratory Plots with Base R Graphics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-04-02-data-visualization-ggplot-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Advanced Plotting with {ggplot2}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-04-03-data-visualization-lattice-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Visualization with the {lattice} and {latticeExtra}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-04-04-data-visualization-plotly-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interactive Data Visualization with the {plotly}</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Basic Statistics in R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-00-basic-statistics-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-01-descriptive-statistics-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Descriptive Statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-02-inferential-statistics-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inferential Statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-03-correlation-analysis-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Correlation Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-04-simple-regression-analysis-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simple Regression Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-05-multiple-regrssion-analysis-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multiple Regression Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-06-anova-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis of Variance (ANOVA)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Data Exploration in R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-00-data-exploration-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Data Exploration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-01-data-exploration-basic-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Basic Data Exploration and Visualization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-02-eda-dlookr-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Exploration with {dlookr}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-03-eda-dataExplorer-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Exploration with {DataExplorer}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-04-eda-skimr-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Exploration with {sikmr}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-05-eda-SmartEDA-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Exploration with {SmartEDA}</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Functional Programming in R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-07-00-functional-programming-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Functional Programming</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-07-01-functional-programming-r-base-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Functional Programming with R-Base</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-07-02-functional-programming-purrr-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Functional Programming with {purrr}</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#r-for-beginners" id="toc-r-for-beginners" class="nav-link active" data-scroll-target="#r-for-beginners">R for Beginners</a>
+  <ul>
+  <li><a href="#learning-path" id="toc-learning-path" class="nav-link" data-scroll-target="#learning-path">Learning Path</a>
+  <ul class="collapse">
+  <li><a href="#understand-the-basics-and-set-clear-goals" id="toc-understand-the-basics-and-set-clear-goals" class="nav-link" data-scroll-target="#understand-the-basics-and-set-clear-goals">1. <strong>Understand the Basics and Set Clear Goals</strong></a></li>
+  <li><a href="#start-with-interactive-and-hands-on-learning" id="toc-start-with-interactive-and-hands-on-learning" class="nav-link" data-scroll-target="#start-with-interactive-and-hands-on-learning">2. <strong>Start with Interactive and Hands-On Learning</strong></a></li>
+  <li><a href="#focus-on-core-data-science-skills" id="toc-focus-on-core-data-science-skills" class="nav-link" data-scroll-target="#focus-on-core-data-science-skills">3. <strong>Focus on Core Data Science Skills</strong></a></li>
+  <li><a href="#adopt-a-project-based-approach" id="toc-adopt-a-project-based-approach" class="nav-link" data-scroll-target="#adopt-a-project-based-approach">4. <strong>Adopt a Project-Based Approach</strong></a></li>
+  <li><a href="#leverage-communities-and-practice-regularly" id="toc-leverage-communities-and-practice-regularly" class="nav-link" data-scroll-target="#leverage-communities-and-practice-regularly">5. <strong>Leverage Communities and Practice Regularly</strong></a></li>
+  <li><a href="#learn-to-troubleshoot-and-use-resources-effectively" id="toc-learn-to-troubleshoot-and-use-resources-effectively" class="nav-link" data-scroll-target="#learn-to-troubleshoot-and-use-resources-effectively">6. <strong>Learn to Troubleshoot and Use Resources Effectively</strong></a></li>
+  <li><a href="#recommended-learning-path-36-months" id="toc-recommended-learning-path-36-months" class="nav-link" data-scroll-target="#recommended-learning-path-36-months">7. <strong>Recommended Learning Path (3–6 Months)</strong></a></li>
+  <li><a href="#tips-for-success" id="toc-tips-for-success" class="nav-link" data-scroll-target="#tips-for-success">Tips for Success</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="Image/upatta_logo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="300"></p>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<div class="quarto-figure quarto-figure-right">
+<figure class="figure">
+<p><a href="https://github.com/zia207/R_Beginner/blob/main/Notebook/01_00_00_index_r_beginners_r.ipynb"><img src="Image/github_R.png" class="img-fluid quarto-figure quarto-figure-right figure-img" width="300"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<section id="r-for-beginners" class="level1 unnumbered">
+<h1 class="unnumbered">R for Beginners</h1>
+<p>R is a powerful, open-source programming language designed specifically for statistical analysis, data visualization, and data science. It’s a favorite among researchers, statisticians, and data enthusiasts because it’s free, flexible, and backed by a vast community. Whether you’re analyzing trends, building charts, or diving into machine learning, R provides the tools to turn raw data into meaningful insights.</p>
+<p>Learning R is a great choice for beginners because it’s accessible and widely used across industries like finance, biology, and marketing. You don’t need a programming background to start—just curiosity and a willingness to explore. R’s strength lies in its ability to handle data tasks with ease, from cleaning messy datasets to creating stunning visualizations. With over 18,000 packages available, you can extend R’s capabilities for almost any task, such as forecasting trends or mapping geographic data.</p>
+<p>To begin, you’ll need R installed on your computer, along with RStudio, a user-friendly interface that makes coding simpler. From there, you can start exploring R’s basics: working with data, creating plots, and using packages to simplify tasks. Online tutorials, free datasets, and communities on platforms like X or RStudio’s forums make it easy to learn and get help.</p>
+<p>R can feel challenging at first, especially if you’re new to coding, but small, consistent steps will build your confidence. Start with simple projects, like analyzing a dataset or creating a basic graph, and you’ll soon see why R is a go-to tool for data lovers. This journey into R opens the door to a world of data-driven possibilities, and with practice, you’ll be ready to tackle real-world problems with ease.</p>
+<section id="learning-path" class="level2">
+<h2 class="anchored" data-anchor-id="learning-path">Learning Path</h2>
+<p>Learning R as a beginner can be rewarding with the right approach. R is a powerful language for statistical computing, data analysis, and visualization, but it has a learning curve. Below are structured approaches for beginners to effectively learn R, tailored to different learning styles and goals. These approaches focus on practical steps, resources, and strategies to build a strong foundation.</p>
+<section id="understand-the-basics-and-set-clear-goals" class="level3">
+<h3 class="anchored" data-anchor-id="understand-the-basics-and-set-clear-goals">1. <strong>Understand the Basics and Set Clear Goals</strong></h3>
+<ul>
+<li><strong>Why it matters</strong>: Knowing why you’re learning R (e.g., data analysis, visualization, machine learning) helps you stay focused and choose relevant resources.</li>
+<li><strong>Steps</strong>:
+<ul>
+<li>Learn what R is: a programming language for statistical computing and graphics, widely used in data science, bioinformatics, and academia.</li>
+<li>Define your goal: Are you aiming to analyze datasets, create visualizations, or automate reports? This guides your learning path.</li>
+<li>Familiarize yourself with R’s ecosystem: RStudio (a popular IDE), CRAN (package repository), and key packages like <code>dplyr</code>, <code>ggplot2</code>, and <code>tidyr</code>.</li>
+</ul></li>
+<li><strong>Resources</strong>:
+<ul>
+<li><strong>R for Data Science (2nd Edition)</strong> by Hadley Wickham and Garrett Grolemund (free online at <a href="https://r4ds.hadley.nz/">r4ds.hadley.nz</a>) – beginner-friendly, focuses on practical data science.</li>
+<li>Install R and RStudio: Download R from <a href="https://cran.r-project.org/">CRAN</a> and RStudio from <a href="https://posit.co/download/rstudio-desktop/">posit.co</a>.</li>
+</ul></li>
+</ul>
+</section>
+<section id="start-with-interactive-and-hands-on-learning" class="level3">
+<h3 class="anchored" data-anchor-id="start-with-interactive-and-hands-on-learning">2. <strong>Start with Interactive and Hands-On Learning</strong></h3>
+<ul>
+<li><strong>Why it matters</strong>: R is best learned by doing. Interactive platforms and small projects reinforce concepts like variables, data frames, and functions.</li>
+<li><strong>Steps</strong>:
+<ul>
+<li>Begin with basic syntax: variables (<code>x &lt;- 5</code>), vectors (<code>c(1, 2, 3)</code>), and data frames (R’s core data structure).</li>
+<li>Practice basic operations: arithmetic, logical comparisons, and indexing (e.g., <code>df[1, 2]</code> for data frame subsetting).</li>
+<li>Work on small datasets (e.g., built-in datasets like <code>mtcars</code> or <code>iris</code>) to practice data manipulation and visualization.</li>
+<li>Use interactive platforms to experiment without fear of breaking anything.</li>
+</ul></li>
+<li><strong>Resources</strong>:
+<ul>
+<li><strong>Swirl</strong>: An R package that teaches R interactively within RStudio (<code>install.packages("swirl"); library(swirl)</code>).</li>
+<li><strong>DataCamp</strong>: Offers beginner R courses with interactive coding exercises (free introductory lessons, paid for full access).</li>
+<li><strong>TryR</strong> by Code School: A free, browser-based tutorial at <a href="http://tryr.codeschool.com/">tryr.codeschool.com</a>.</li>
+</ul></li>
+</ul>
+</section>
+<section id="focus-on-core-data-science-skills" class="level3">
+<h3 class="anchored" data-anchor-id="focus-on-core-data-science-skills">3. <strong>Focus on Core Data Science Skills</strong></h3>
+<ul>
+<li><strong>Why it matters</strong>: R excels in data manipulation, visualization, and statistical analysis, so mastering these builds a strong foundation.</li>
+<li><strong>Steps</strong>:
+<ul>
+<li><strong>Data Manipulation</strong>: Learn <code>dplyr</code> for filtering, grouping, and joining data (e.g., <code>filter(df, column &gt; 10)</code>).</li>
+<li><strong>Data Visualization</strong>: Use <code>ggplot2</code> for creating plots (e.g., scatterplots, histograms). Start with simple plots like <code>ggplot(data, aes(x, y)) + geom_point()</code>.</li>
+<li><strong>Basic Statistics</strong>: Understand summary statistics (mean, median) and simple tests (t-tests, correlation) using functions like <code>mean()</code> or <code>t.test()</code>.</li>
+<li>Work with real datasets: Import CSV files (<code>read.csv()</code>) or use public datasets from <a href="https://www.kaggle.com/datasets">Kaggle</a>.</li>
+</ul></li>
+<li><strong>Resources</strong>:
+<ul>
+<li><strong>Tidyverse</strong>: Learn the <code>tidyverse</code> collection of packages (<code>dplyr</code>, <code>ggplot2</code>, etc.) at <a href="https://www.tidyverse.org/">tidyverse.org</a>.</li>
+<li><strong>R Graphics Cookbook</strong> by Winston Chang: Practical guide for <code>ggplot2</code> (available online or as a book).</li>
+<li>Free datasets: Explore <code>datasets</code> package in R or download from <a href="https://data.gov/">data.gov</a>.</li>
+</ul></li>
+</ul>
+</section>
+<section id="adopt-a-project-based-approach" class="level3">
+<h3 class="anchored" data-anchor-id="adopt-a-project-based-approach">4. <strong>Adopt a Project-Based Approach</strong></h3>
+<ul>
+<li><strong>Why it matters</strong>: Projects make learning purposeful and help you apply skills to real-world problems.</li>
+<li><strong>Steps</strong>:
+<ul>
+<li>Choose a simple project: e.g., analyze a dataset of movie ratings or visualize COVID-19 trends.</li>
+<li>Break it down: Import data, clean it (handle missing values with <code>na.omit()</code>), analyze (e.g., group_by in <code>dplyr</code>), and visualize.</li>
+<li>Document your code using R Markdown to create reproducible reports.</li>
+<li>Share your work on GitHub or RPubs to get feedback and build a portfolio.</li>
+</ul></li>
+<li><strong>Resources</strong>:
+<ul>
+<li><strong>R Markdown</strong>: Learn to create dynamic reports at <a href="https://rmarkdown.rstudio.com/">rmarkdown.rstudio.com</a>.</li>
+<li><strong>Kaggle R Notebooks</strong>: Explore community projects for inspiration.</li>
+<li>Example project: Analyze the <code>iris</code> dataset to compare species measurements (use <code>summary()</code> and <code>ggplot2</code>).</li>
+</ul></li>
+</ul>
+</section>
+<section id="leverage-communities-and-practice-regularly" class="level3">
+<h3 class="anchored" data-anchor-id="leverage-communities-and-practice-regularly">5. <strong>Leverage Communities and Practice Regularly</strong></h3>
+<ul>
+<li><strong>Why it matters</strong>: Coding is a skill that improves with consistent practice and community support.</li>
+<li><strong>Steps</strong>:
+<ul>
+<li>Practice daily: Spend 20–30 minutes on coding challenges or small tasks.</li>
+<li>Join communities: Ask questions on <a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow</a> (use the <code>[r]</code> tag) or <a href="https://community.rstudio.com/">RStudio Community</a>.</li>
+<li>Follow X accounts like <span class="citation" data-cites="hadleywickham">@hadleywickham</span> or <span class="citation" data-cites="rstudio">@rstudio</span> for tips and updates.</li>
+<li>Participate in #TidyTuesday, a weekly data challenge on X (<span class="citation" data-cites="tidy_tuesday">@tidy_tuesday</span>) with datasets to practice.</li>
+</ul></li>
+<li><strong>Resources</strong>:
+<ul>
+<li><strong>#TidyTuesday</strong>: Access datasets and submit visualizations (search #TidyTuesday on X).</li>
+<li><strong>R-bloggers</strong>: A blog aggregator for R tutorials at <a href="https://www.r-bloggers.com/">r-bloggers.com</a>.</li>
+<li><strong>Posit Community</strong>: A forum for asking beginner questions.</li>
+</ul></li>
+</ul>
+</section>
+<section id="learn-to-troubleshoot-and-use-resources-effectively" class="level3">
+<h3 class="anchored" data-anchor-id="learn-to-troubleshoot-and-use-resources-effectively">6. <strong>Learn to Troubleshoot and Use Resources Effectively</strong></h3>
+<ul>
+<li><strong>Why it matters</strong>: Errors are common in R, and learning to debug builds confidence.</li>
+<li><strong>Steps</strong>:
+<ul>
+<li>Read error messages carefully: They often point to the issue (e.g., “object not found” means a variable is undefined).</li>
+<li>Use <code>?function</code> (e.g., <code>?mean</code>) in R to access documentation.</li>
+<li>Google errors: Search “R [error message]” or check Stack Overflow.</li>
+<li>Install and load packages correctly: Use <code>install.packages("package")</code> and <code>library(package)</code>.</li>
+</ul></li>
+<li><strong>Resources</strong>:
+<ul>
+<li><strong>R Documentation</strong>: Access via <code>help()</code> or <a href="https://www.rdocumentation.org/">rdocumentation.org</a>.</li>
+<li><strong>Cheatsheets</strong>: Download <code>dplyr</code>, <code>ggplot2</code>, and RStudio cheatsheets from <a href="https://posit.co/resources/cheatsheets/">posit.co/resources/cheatsheets</a>.</li>
+</ul></li>
+</ul>
+</section>
+<section id="recommended-learning-path-36-months" class="level3">
+<h3 class="anchored" data-anchor-id="recommended-learning-path-36-months">7. <strong>Recommended Learning Path (3–6 Months)</strong></h3>
+<ul>
+<li><strong>Month 1</strong>: Install R/RStudio, learn basic syntax (vectors, data frames), and explore <code>swirl</code> or DataCamp’s intro course.</li>
+<li><strong>Month 2</strong>: Master <code>dplyr</code> and <code>ggplot2</code> with small datasets. Complete a simple project (e.g., visualize <code>mtcars</code>).</li>
+<li><strong>Month 3</strong>: Learn R Markdown, tackle a Kaggle dataset, and participate in #TidyTuesday.</li>
+<li><strong>Ongoing</strong>: Practice weekly, ask questions in communities, and explore advanced topics (e.g., statistical modeling, shiny apps).</li>
+</ul>
+</section>
+<section id="tips-for-success" class="level3">
+<h3 class="anchored" data-anchor-id="tips-for-success">Tips for Success</h3>
+<ul>
+<li><strong>Stay patient</strong>: R’s syntax (e.g., <code>&lt;-</code> for assignment) can feel odd but becomes intuitive with practice.</li>
+<li><strong>Start small</strong>: Don’t aim for complex machine learning models early; focus on data cleaning and visualization.</li>
+<li><strong>Use RStudio</strong>: Its interface simplifies coding, debugging, and visualization.</li>
+<li><strong>Have fun</strong>: Pick datasets you’re curious about (e.g., sports, music) to make learning engaging.</li>
+</ul>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./01-01-00-getting-started-introduction-r.html" class="pagination-link" aria-label="Introduction to R">
+        <span class="nav-page-text">Introduction to R</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© CC-By Zia Ahmed, Uppata Data Analytics, 2026</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>This page is built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

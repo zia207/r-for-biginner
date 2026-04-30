@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>eda-smarteda-r – R for Beginners</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./01-07-00-functional-programming-introduction-r.html" rel="next">
+<link href="./01-06-04-eda-skimr-r.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-143bb269a96fa5d0b1e0baf522ed5eae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">R for Beginners</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://sites.google.com/view/r-data-sci-env/home"> <i class="bi bi-house" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/zia207/r-colab"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/zia-ahmed207"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="./zia207@gmail.com"> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-06-00-data-exploration-introduction-r.html"><strong>Data Exploration in R</strong></a></li><li class="breadcrumb-item"><a href="./01-06-05-eda-SmartEDA-r.html">Data Exploration with {SmartEDA}</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-06-00-data-exploration-introduction-r.html"><strong>Data Exploration in R</strong></a></li><li class="breadcrumb-item"><a href="./01-06-05-eda-SmartEDA-r.html">Data Exploration with {SmartEDA}</a></li></ol></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./Image/chapter_logo_01.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./Image/chapter_logo_01.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>R for Beginners</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Getting Started With R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-01-00-getting-started-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-01-01-download-install-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Download and Installation R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-01-02-google-colab-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Run R Code in Google Colab</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-01-03-introduction-to-use-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to using R</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>R Data Import/Export</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-02-00-data-export-import-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Data Import/Export</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-02-01-data-import-export-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Import/Export to/from R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-02-02-readr-data-import-export-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Import and Export with {readr}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-02-03-googlesheets4-read-write-data-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Read/Write with {googlesheets4}</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Data Wrangling in R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-03-00-data-wrangling-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Data Wrangling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-03-01-data-wrangling-dplyr-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Wrangling with {dplyr} and {tidyr}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-03-02-data-wrangling-janitor-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Wrangling with {Janitor}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-03-03-data-wrangling-lubricate-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Wrangling with {lubricate}</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Data Visualization in R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-04-00-data-visualization-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Data Visualization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-04-01-data-visualization-rbase-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simple Exploratory Plots with Base R Graphics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-04-02-data-visualization-ggplot-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Advanced Plotting with {ggplot2}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-04-03-data-visualization-lattice-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Visualization with the {lattice} and {latticeExtra}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-04-04-data-visualization-plotly-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interactive Data Visualization with the {plotly}</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Basic Statistics in R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-00-basic-statistics-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-01-descriptive-statistics-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Descriptive Statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-02-inferential-statistics-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inferential Statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-03-correlation-analysis-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Correlation Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-04-simple-regression-analysis-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simple Regression Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-05-multiple-regrssion-analysis-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multiple Regression Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-05-06-anova-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis of Variance (ANOVA)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Data Exploration in R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-00-data-exploration-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Data Exploration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-01-data-exploration-basic-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Basic Data Exploration and Visualization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-02-eda-dlookr-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Exploration with {dlookr}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-03-eda-dataExplorer-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Exploration with {DataExplorer}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-04-eda-skimr-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Exploration with {sikmr}</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-06-05-eda-SmartEDA-r.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Data Exploration with {SmartEDA}</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Functional Programming in R</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-07-00-functional-programming-introduction-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Functional Programming</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-07-01-functional-programming-r-base-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Functional Programming with R-Base</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-07-02-functional-programming-purrr-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Functional Programming with {purrr}</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#data-exploration-with-smarteda" id="toc-data-exploration-with-smarteda" class="nav-link active" data-scroll-target="#data-exploration-with-smarteda">Data Exploration with {SmartEDA}</a>
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#check-and-install-required-packages" id="toc-check-and-install-required-packages" class="nav-link" data-scroll-target="#check-and-install-required-packages">Check and Install Required Packages</a></li>
+  <li><a href="#load-packages" id="toc-load-packages" class="nav-link" data-scroll-target="#load-packages">Load Packages</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#generate-a-quick-eda-summary" id="toc-generate-a-quick-eda-summary" class="nav-link" data-scroll-target="#generate-a-quick-eda-summary">Generate a quick EDA summary</a></li>
+  <li><a href="#descriptive-statistics" id="toc-descriptive-statistics" class="nav-link" data-scroll-target="#descriptive-statistics">Descriptive Statistics</a>
+  <ul class="collapse">
+  <li><a href="#summary-statistics-for-numeric-variables" id="toc-summary-statistics-for-numeric-variables" class="nav-link" data-scroll-target="#summary-statistics-for-numeric-variables">Summary statistics for numeric variables</a></li>
+  <li><a href="#summary-statistics-for-categorical-variables" id="toc-summary-statistics-for-categorical-variables" class="nav-link" data-scroll-target="#summary-statistics-for-categorical-variables">Summary statistics for categorical variables</a>
+  <ul class="collapse">
+  <li><a href="#information-value-plot" id="toc-information-value-plot" class="nav-link" data-scroll-target="#information-value-plot">Information value plot</a></li>
+  <li><a href="#information-value-for-categorical-independent-variables" id="toc-information-value-for-categorical-independent-variables" class="nav-link" data-scroll-target="#information-value-for-categorical-independent-variables">Information value for categorical Independent variables</a></li>
+  </ul></li>
+  <li><a href="#customized-summary-statistics" id="toc-customized-summary-statistics" class="nav-link" data-scroll-target="#customized-summary-statistics">Customized summary statistics</a></li>
+  <li><a href="#summary-statistics-for-individual-categorical-predictors" id="toc-summary-statistics-for-individual-categorical-predictors" class="nav-link" data-scroll-target="#summary-statistics-for-individual-categorical-predictors">Summary statistics for individual categorical predictors</a></li>
+  <li><a href="#visualization" id="toc-visualization" class="nav-link" data-scroll-target="#visualization">Visualization</a>
+  <ul class="collapse">
+  <li><a href="#density-plot" id="toc-density-plot" class="nav-link" data-scroll-target="#density-plot">Density plot</a></li>
+  <li><a href="#boxplot" id="toc-boxplot" class="nav-link" data-scroll-target="#boxplot">Boxplot</a></li>
+  <li><a href="#scatter-plot" id="toc-scatter-plot" class="nav-link" data-scroll-target="#scatter-plot">Scatter plot</a></li>
+  <li><a href="#quantile-quantile-plots" id="toc-quantile-quantile-plots" class="nav-link" data-scroll-target="#quantile-quantile-plots">Quantile Quantile Plots</a></li>
+  </ul></li>
+  <li><a href="#create-html-eda-report" id="toc-create-html-eda-report" class="nav-link" data-scroll-target="#create-html-eda-report">Create HTML EDA report</a></li>
+  </ul></li>
+  <li><a href="#summary-and-conclusion" id="toc-summary-and-conclusion" class="nav-link" data-scroll-target="#summary-and-conclusion">Summary and Conclusion</a></li>
+  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="Image/upatta_logo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="300"></p>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<div class="quarto-figure quarto-figure-right">
+<figure class="figure">
+<p><a href="https://github.com/zia207/R_Beginner/blob/main/Notebook/01_06_05_eda_SamrtEDA_r.ipynb"><img src="Image/github_R.png" class="img-fluid quarto-figure quarto-figure-right figure-img" width="300"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<section id="data-exploration-with-smarteda" class="level1 unnumbered">
+<h1 class="unnumbered">Data Exploration with {SmartEDA}</h1>
+<p>In this tutorial, we will guide you through the various features of the <code>{SmartEDA}</code> package for EDA. The package is particularly useful for both beginners and experienced data analysts, as it simplifies the process of EDA while still providing powerful capabilities.</p>
+<section id="introduction" class="level3">
+<h3 class="anchored" data-anchor-id="introduction">Introduction</h3>
+<p>The {SmartEDA} package provides a quick way to generate a summary of the dataset using the <code>ExpData()</code> function. This function gives an overview of the data, including basic statistics and data type information. It provides detailed summaries, visualizations, and diagnostics to analyze datasets effectively. Key features:</p>
+<ul>
+<li><p>Auto-generated statistics (numeric and categorical variables).</p></li>
+<li><p>Interactive visualizations (histograms, bar plots, scatterplots, etc.).</p></li>
+<li><p>Missing value analysis and correlation matrices.</p></li>
+<li><p>Flexible customization for variables and report structure.</p></li>
+<li><p>Shiny app integration for dynamic exploration.</p></li>
+</ul>
+</section>
+<section id="check-and-install-required-packages" class="level3">
+<h3 class="anchored" data-anchor-id="check-and-install-required-packages">Check and Install Required Packages</h3>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>packages <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'tidyverse'</span>, </span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>         <span class="st">'SmartEDA'</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>         <span class="st">'ggthemes'</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>         )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<pre><code>#| warning: false
+#| error: false
+
+# Install missing packages
+new_packages &lt;- packages[!(packages %in% installed.packages()[,"Package"])]
+if(length(new_packages)) install.packages(new_packages)
+
+# Verify installation
+cat("Installed packages:\n")
+print(sapply(packages, requireNamespace, quietly = TRUE))</code></pre>
+</section>
+<section id="load-packages" class="level3">
+<h3 class="anchored" data-anchor-id="load-packages">Load Packages</h3>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load packages with suppressed messages</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">lapply</span>(packages, <span class="cf">function</span>(pkg) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">suppressPackageStartupMessages</span>(<span class="fu">library</span>(pkg, <span class="at">character.only =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>}))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check loaded packages</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Successfully loaded packages:</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Successfully loaded packages:</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">search</span>()[<span class="fu">grepl</span>(<span class="st">"package:"</span>, <span class="fu">search</span>())])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "package:ggthemes"  "package:SmartEDA"  "package:lubridate"
+ [4] "package:forcats"   "package:stringr"   "package:dplyr"    
+ [7] "package:purrr"     "package:readr"     "package:tidyr"    
+[10] "package:tibble"    "package:ggplot2"   "package:tidyverse"
+[13] "package:stats"     "package:graphics"  "package:grDevices"
+[16] "package:utils"     "package:datasets"  "package:methods"  
+[19] "package:base"     </code></pre>
+</div>
+</div>
+</section>
+<section id="data" class="level3">
+<h3 class="anchored" data-anchor-id="data">Data</h3>
+<p>We will use <code>read_csv()</code> function of <strong>readr</strong> package to import data as a <strong>tidy</strong> data.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>mf<span class="ot">&lt;-</span><span class="fu">read_csv</span>(<span class="st">"https://github.com/zia207/R_Beginner/raw/refs/heads/main/Data/gp_soil_data_na.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="generate-a-quick-eda-summary" class="level2">
+<h2 class="anchored" data-anchor-id="generate-a-quick-eda-summary">Generate a quick EDA summary</h2>
+<p>The <code>ExpData()</code> function is the main function provided by the <code>SmartEDA</code> package. It generates a summary of the dataset, including key statistics for each variable. The <code>type</code> argument specifies the level of summary:</p>
+<ul>
+<li><code>type = 1</code>: Provides basic information like data types, missing values, and unique values.</li>
+<li><code>type = 2</code>: Offers a more detailed summary, including distribution statistics.</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a> mf <span class="sc">|&gt;</span>  dplyr<span class="sc">::</span><span class="fu">select</span>(NLCD, SOC, DEM, MAP, MAT, NDVI) <span class="sc">|&gt;</span> </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>   SmartEDA<span class="sc">::</span><span class="fu">ExpData</span>(<span class="at">type =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>                                          Descriptions      Value
+1                                   Sample size (nrow)        471
+2                              No. of variables (ncol)          6
+3                    No. of numeric/interger variables          5
+4                              No. of factor variables          0
+5                                No. of text variables          1
+6                             No. of logical variables          0
+7                          No. of identifier variables          0
+8                                No. of date variables          0
+9             No. of zero variance variables (uniform)          0
+10               %. of variables having complete cases 83.33% (5)
+11   %. of variables having &gt;0% and &lt;50% missing cases 16.67% (1)
+12 %. of variables having &gt;=50% and &lt;90% missing cases     0% (0)
+13          %. of variables having &gt;=90% missing cases     0% (0)</code></pre>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># detail summary</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a> mf <span class="sc">|&gt;</span>  dplyr<span class="sc">::</span><span class="fu">select</span>(NLCD, SOC, DEM, MAP, MAT, NDVI) <span class="sc">|&gt;</span> </span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>   SmartEDA<span class="sc">::</span><span class="fu">ExpData</span>(<span class="at">type =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Index Variable_Name Variable_Type Sample_n Missing_Count Per_of_Missing
+1     1          NLCD     character      471             0          0.000
+2     2           SOC       numeric      467             4          0.008
+3     3           DEM       numeric      471             0          0.000
+4     4           MAP       numeric      471             0          0.000
+5     5           MAT       numeric      471             0          0.000
+6     6          NDVI       numeric      471             0          0.000
+  No_of_distinct_values
+1                     4
+2                   456
+3                   464
+4                   464
+5                   463
+6                   464</code></pre>
+</div>
+</div>
+</section>
+<section id="descriptive-statistics" class="level2">
+<h2 class="anchored" data-anchor-id="descriptive-statistics">Descriptive Statistics</h2>
+<p>To compute detailed descriptive statistics for numeric and categorical variables, you can use the <code>ExpnsNumStat()</code> and <code>ExpCatStat()</code> functions.</p>
+<p>Key arguments:</p>
+<ul>
+<li><code>by</code>: Specifies whether to compute statistics for all variables or by group.</li>
+<li><code>Qnt</code>: Quantiles to calculate.</li>
+<li><code>Outlier</code>: If <code>TRUE</code>, identifies outliers.</li>
+</ul>
+<section id="summary-statistics-for-numeric-variables" class="level3">
+<h3 class="anchored" data-anchor-id="summary-statistics-for-numeric-variables">Summary statistics for numeric variables</h3>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary statistics for numeric variables</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a> mf <span class="sc">|&gt;</span>  dplyr<span class="sc">::</span><span class="fu">select</span>(NLCD, SOC, DEM, MAP, MAT, NDVI) <span class="sc">|&gt;</span> </span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>   SmartEDA<span class="sc">::</span><span class="fu">ExpNumStat</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Vname Group  TN nNeg nZero nPos NegInf PosInf NA_Value Per_of_Missing
+2   DEM   All 471    0     0  471      0      0        0          0.000
+3   MAP   All 471    0     0  471      0      0        0          0.000
+4   MAT   All 471    6     0  465      0      0        0          0.000
+5  NDVI   All 471    0     0  471      0      0        0          0.000
+1   SOC   All 471    0     0  467      0      0        4          0.849
+         sum     min      max     mean   median      SD    CV      IQR Skewness
+2 768251.070 258.649 3618.024 1631.106 1592.893 767.692 0.471 1058.934   -0.023
+3 235204.661 193.913 1128.115  499.373  432.630 206.936 0.414  237.652    1.079
+4   4185.080  -0.591   16.874    8.886    9.173   4.098 0.461    6.564   -0.274
+5    205.088   0.142    0.797    0.435    0.416   0.162 0.372    0.251    0.233
+1   2965.806   0.408   30.473    6.351    4.971   5.045 0.794    5.944    1.460
+  Kurtosis
+2   -0.808
+3    0.452
+4   -0.828
+5   -0.921
+1    2.388</code></pre>
+</div>
+</div>
+</section>
+<section id="summary-statistics-for-categorical-variables" class="level3">
+<h3 class="anchored" data-anchor-id="summary-statistics-for-categorical-variables">Summary statistics for categorical variables</h3>
+<p><code>Stat</code> - summary statistics, <code>IV</code> - information value</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> mf <span class="sc">|&gt;</span>  </span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(NLCD, SOC, DEM, MAP, MAT, NDVI) </span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ExpCatStat</span>(df,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">Target=</span><span class="st">"NLCD"</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>           <span class="at">result =</span> <span class="st">"Stat"</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">clim=</span><span class="dv">10</span>,</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>           <span class="at">nlim=</span><span class="dv">10</span>,<span class="at">bins=</span><span class="dv">10</span>,</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">Pclass=</span><span class="dv">1</span>,</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>           <span class="at">plot=</span><span class="cn">FALSE</span>,</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>           <span class="at">top=</span><span class="dv">20</span>,</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>           <span class="at">Round=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in FUN(X[[i]], ...): NAs introduced by coercion</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Variable Target Unique Chi-squared p-value df IV Value Cramers V
+1      SOC   NLCD      9      42.543   0.003 NA        0      0.19
+2      DEM   NLCD     10     515.564   0.000 NA        0      0.60
+3      MAP   NLCD     10     280.146   0.000 NA        0      0.45
+4      MAT   NLCD     10     346.840   0.000 NA        0      0.50
+5     NDVI   NLCD     10     344.735   0.000 NA        0      0.49
+  Degree of Association Predictive Power
+1              Moderate   Not Predictive
+2                Strong   Not Predictive
+3                Strong   Not Predictive
+4                Strong   Not Predictive
+5                Strong   Not Predictive</code></pre>
+</div>
+</div>
+<section id="information-value-plot" class="level4">
+<h4 class="anchored" data-anchor-id="information-value-plot">Information value plot</h4>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Information value plot</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ExpCatStat</span>(df,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">Target=</span><span class="st">"NLCD"</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">result =</span> <span class="st">"Stat"</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">clim=</span><span class="dv">10</span>,</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>           <span class="at">nlim=</span><span class="dv">10</span>,<span class="at">bins=</span><span class="dv">10</span>,</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">Pclass=</span><span class="dv">1</span>,</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>           <span class="at">plot=</span><span class="cn">TRUE</span>,</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">top=</span><span class="dv">20</span>,</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>           <span class="at">Round=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="528"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Variable Target Unique Chi-squared p-value df IV Value Cramers V
+1      SOC   NLCD      9      42.543   0.004 NA        0      0.19
+2      DEM   NLCD     10     515.564   0.000 NA        0      0.60
+3      MAP   NLCD     10     280.146   0.000 NA        0      0.45
+4      MAT   NLCD     10     346.840   0.000 NA        0      0.50
+5     NDVI   NLCD     10     344.735   0.000 NA        0      0.49
+  Degree of Association Predictive Power
+1              Moderate   Not Predictive
+2                Strong   Not Predictive
+3                Strong   Not Predictive
+4                Strong   Not Predictive
+5                Strong   Not Predictive</code></pre>
+</div>
+</div>
+<p><code>Information value (IV)</code> is a measure of the predictive power of a categorical variable in relation to a target variable (Weight of evidence and Information values). It quantifies how well a categorical variable can differentiate between different classes or outcomes in the target variable. The IV is calculated based on the distribution of the categorical variable across different classes of the target variable.</p>
+<p>Criteria used for categorical variable predictive power classification are</p>
+<ul>
+<li><p><code>IV  is &lt; 0.03</code>then predictive power =<code>Not Predictive</code></p></li>
+<li><p><code>IV  is 0.3 to 0.1</code> then predictive power = <code>Somewhat Predictive</code></p></li>
+<li><p><code>IV 0.1 to 0.3</code> then predictive power = <code>Meidum Predictive</code></p></li>
+<li><p><code>&gt;0.3</code> then predictive power = <code>Highly Predictive</code></p></li>
+</ul>
+</section>
+<section id="information-value-for-categorical-independent-variables" class="level4">
+<h4 class="anchored" data-anchor-id="information-value-for-categorical-independent-variables">Information value for categorical Independent variables</h4>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ExpCatStat</span>(df,</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">Target=</span><span class="st">"NLCD"</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">result =</span> <span class="st">"IV"</span>,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">clim=</span><span class="dv">10</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">nlim=</span><span class="dv">10</span>,<span class="at">bins=</span><span class="dv">10</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>           <span class="at">Pclass=</span><span class="dv">1</span>,</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">plot=</span><span class="cn">TRUE</span>,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>           <span class="at">top=</span><span class="dv">20</span>,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">Round=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Variable               Class Out_1 Out_0 TOTAL Per_1 Per_0 Odds WOE IV Ref_1
+1     SOC.1       [1.286,2.304]    47    47    94  0.10  0.10    1   0  0     1
+2     SOC.2       (2.304,3.105]    47    47    94  0.10  0.10    1   0  0     1
+3     SOC.3       (3.105,3.983]    47    47    94  0.10  0.10    1   0  0     1
+4     SOC.4       (3.983,4.971]    47    47    94  0.10  0.10    1   0  0     1
+5     SOC.5       (4.971,6.123]    46    46    92  0.10  0.10    1   0  0     1
+6     SOC.6         (6.123,7.5]    47    47    94  0.10  0.10    1   0  0     1
+7     SOC.7        (7.5,10.076]    48    48    96  0.10  0.10    1   0  0     1
+8     SOC.8     (10.076,13.351]    45    45    90  0.10  0.10    1   0  0     1
+9     SOC.9                &lt;NA&gt;    97    97   194  0.21  0.21    1   0  0     1
+10    DEM.1   [258.649,439.696]    47    47    94  0.10  0.10    1   0  0     1
+11    DEM.2   (439.696,924.605]    47    47    94  0.10  0.10    1   0  0     1
+12    DEM.3    (924.605,1261.5]    47    47    94  0.10  0.10    1   0  0     1
+13    DEM.4    (1261.5,1395.63]    47    47    94  0.10  0.10    1   0  0     1
+14    DEM.5   (1395.63,1592.89]    48    48    96  0.10  0.10    1   0  0     1
+15    DEM.6   (1592.89,1876.87]    47    47    94  0.10  0.10    1   0  0     1
+16    DEM.7    (1876.87,2164.8]    47    47    94  0.10  0.10    1   0  0     1
+17    DEM.8    (2164.8,2334.02]    47    47    94  0.10  0.10    1   0  0     1
+18    DEM.9   (2334.02,2620.15]    47    47    94  0.10  0.10    1   0  0     1
+19   DEM.10   (2620.15,3618.02]    47    47    94  0.10  0.10    1   0  0     1
+20    MAP.1   [193.913,290.205]    47    47    94  0.10  0.10    1   0  0     1
+21    MAP.2   (290.205,340.257]    47    47    94  0.10  0.10    1   0  0     1
+22    MAP.3   (340.257,369.653]    47    47    94  0.10  0.10    1   0  0     1
+23    MAP.4   (369.653,403.034]    47    47    94  0.10  0.10    1   0  0     1
+24    MAP.5    (403.034,432.63]    48    48    96  0.10  0.10    1   0  0     1
+25    MAP.6     (432.63,471.39]    47    47    94  0.10  0.10    1   0  0     1
+26    MAP.7    (471.39,557.498]    47    47    94  0.10  0.10    1   0  0     1
+27    MAP.8   (557.498,663.027]    47    47    94  0.10  0.10    1   0  0     1
+28    MAP.9   (663.027,835.669]    47    47    94  0.10  0.10    1   0  0     1
+29   MAP.10   (835.669,1128.11]    47    47    94  0.10  0.10    1   0  0     1
+30    MAT.1 [-0.591064,2.81879]    47    47    94  0.10  0.10    1   0  0     1
+31    MAT.2   (2.81879,5.00161]    47    47    94  0.10  0.10    1   0  0     1
+32    MAT.3   (5.00161,6.81505]    47    47    94  0.10  0.10    1   0  0     1
+33    MAT.4    (6.81505,7.5714]    47    47    94  0.10  0.10    1   0  0     1
+34    MAT.5    (7.5714,9.17284]    48    48    96  0.10  0.10    1   0  0     1
+35    MAT.6   (9.17284,10.5666]    47    47    94  0.10  0.10    1   0  0     1
+36    MAT.7   (10.5666,11.8026]    47    47    94  0.10  0.10    1   0  0     1
+37    MAT.8   (11.8026,12.7932]    47    47    94  0.10  0.10    1   0  0     1
+38    MAT.9   (12.7932,13.9399]    47    47    94  0.10  0.10    1   0  0     1
+39   MAT.10   (13.9399,16.8743]    47    47    94  0.10  0.10    1   0  0     1
+40   NDVI.1  [0.142433,0.21877]    47    47    94  0.10  0.10    1   0  0     1
+41   NDVI.2  (0.21877,0.275361]    47    47    94  0.10  0.10    1   0  0     1
+42   NDVI.3 (0.275361,0.330886]    47    47    94  0.10  0.10    1   0  0     1
+43   NDVI.4 (0.330886,0.376435]    47    47    94  0.10  0.10    1   0  0     1
+44   NDVI.5 (0.376435,0.415683]    48    48    96  0.10  0.10    1   0  0     1
+45   NDVI.6 (0.415683,0.477347]    47    47    94  0.10  0.10    1   0  0     1
+46   NDVI.7 (0.477347,0.534857]    47    47    94  0.10  0.10    1   0  0     1
+47   NDVI.8 (0.534857,0.585367]    47    47    94  0.10  0.10    1   0  0     1
+48   NDVI.9 (0.585367,0.675952]    47    47    94  0.10  0.10    1   0  0     1
+49  NDVI.10 (0.675952,0.796992]    47    47    94  0.10  0.10    1   0  0     1
+                                               Ref_0 Target
+1  Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+2  Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+3  Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+4  Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+5  Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+6  Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+7  Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+8  Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+9  Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+10 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+11 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+12 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+13 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+14 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+15 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+16 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+17 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+18 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+19 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+20 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+21 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+22 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+23 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+24 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+25 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+26 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+27 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+28 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+29 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+30 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+31 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+32 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+33 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+34 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+35 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+36 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+37 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+38 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+39 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+40 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+41 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+42 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+43 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+44 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+45 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+46 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+47 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+48 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD
+49 Shrubland, Forest, Planted/Cultivated, Herbaceous   NLCD</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="customized-summary-statistics" class="level3">
+<h3 class="anchored" data-anchor-id="customized-summary-statistics">Customized summary statistics</h3>
+<p><code>ExpCustomStat{}</code> fuction You can customize the summary statistics. Output returns matrix object containing descriptive information on all input variables for each level or combination of levels in categorical/group variable. Also while running the analysis user can filter out the data by individual variable level or across data level.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ExpCustomStat</span>(df, </span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>               <span class="at">Cvar=</span><span class="st">"NLCD"</span>,                 <span class="co"># categorical variable to group by    </span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">Nvar =</span> <span class="fu">c</span>(<span class="st">"SOC"</span>,<span class="st">"NDVI"</span>),        <span class="co"># quantitative variables on which to run summary statistics for.</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">stat =</span> <span class="fu">c</span>(<span class="st">"Count"</span>,<span class="st">"sum"</span>,<span class="st">"var"</span>, <span class="st">"mean"</span>), <span class="co">#  descriptive statistics</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">gpby =</span> <span class="cn">TRUE</span>)                   <span class="co"># group by categorical variable</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>                 NLCD Attribute Count       sum         var       mean
+               &lt;char&gt;    &lt;char&gt; &lt;int&gt;     &lt;num&gt;       &lt;num&gt;      &lt;num&gt;
+1:          Shrubland       SOC   130 524.60700 14.02396956  4.1307638
+2:             Forest       SOC    93 970.07200 46.26920463 10.4308817
+3: Planted/Cultivated       SOC    97 649.58200 12.94777281  6.6967216
+4:         Herbaceous       SOC   151 821.54500 15.40634178  5.4769667
+5:          Shrubland      NDVI   130  39.85538  0.01678473  0.3065798
+6:             Forest      NDVI    93  53.06253  0.01334062  0.5705648
+7: Planted/Cultivated      NDVI    97  51.72287  0.01471496  0.5332255
+8:         Herbaceous      NDVI   151  60.44728  0.01708390  0.4003131</code></pre>
+</div>
+</div>
+</section>
+<section id="summary-statistics-for-individual-categorical-predictors" class="level3">
+<h3 class="anchored" data-anchor-id="summary-statistics-for-individual-categorical-predictors">Summary statistics for individual categorical predictors</h3>
+<p><code>ExpStat()</code> provides bivariate summary statistics for all the categorical predictors against target variables. Output includes chi - square value, degrees of freedom, information value, p-value</p>
+<p><code>X</code> = Independent categorical variable.</p>
+<p><code>Y</code> = Binary response variable, it can take values of either 1 or 0.</p>
+<p>The function provides summary statistics like</p>
+<ul>
+<li><p>Unique number of levels</p></li>
+<li><p>Chi square statistics</p></li>
+<li><p>P value</p></li>
+<li><p>df Degrees of freedom</p></li>
+<li><p>IV Information value</p></li>
+<li><p>Predictive class</p></li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"mtcars"</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>X <span class="ot">=</span> mtcars<span class="sc">$</span>carb</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>Y <span class="ot">=</span> mtcars<span class="sc">$</span>am</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ExpStat</span>(X,Y,<span class="at">valueOfGood =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>     X-squared            
+[1,] "6"                  
+[2,] "6.237"              
+[3,] "0.255"              
+[4,] NA                   
+[5,] "0.17"               
+[6,] "0.44"               
+[7,] "Strong"             
+[8,] "Somewhat Predictive"</code></pre>
+</div>
+</div>
+</section>
+<section id="visualization" class="level3">
+<h3 class="anchored" data-anchor-id="visualization">Visualization</h3>
+<p>The {SmartEDA} package includes several visualization tools for data exploration. The <code>ExpNumViz()</code> function is particularly useful for creating visual summaries.</p>
+<section id="density-plot" class="level4">
+<h4 class="anchored" data-anchor-id="density-plot">Density plot</h4>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize data distributions</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ExpNumViz</span>(df, <span class="at">nlim =</span> <span class="dv">2</span>,</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">col =</span> <span class="cn">NULL</span>,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">Page =</span> <span class="cn">NULL</span>, </span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">sample =</span> <span class="dv">4</span>, </span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">scatter =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>          <span class="at">gtitle =</span> <span class="st">"Density plot: "</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[1]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[2]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-13-2.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[3]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-13-3.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[4]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-13-4.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="boxplot" class="level4">
+<h4 class="anchored" data-anchor-id="boxplot">Boxplot</h4>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ExpNumViz</span>(df,</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>          <span class="at">target =</span> <span class="st">"NLCD"</span>, <span class="at">type =</span> <span class="dv">2</span>, <span class="at">nlim =</span> <span class="dv">2</span>,</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"red"</span>, <span class="st">"green"</span>, <span class="st">"blue"</span>, <span class="st">"pink"</span>), </span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>          <span class="at">Page =</span> <span class="cn">NULL</span>, </span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">sample =</span> <span class="dv">4</span>, </span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">scatter =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">gtitle =</span> <span class="st">"Box plot: "</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[1]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[2]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-14-2.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[3]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-14-3.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[4]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-14-4.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="scatter-plot" class="level4">
+<h4 class="anchored" data-anchor-id="scatter-plot">Scatter plot</h4>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ExpNumViz</span>(df,</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>          <span class="at">target =</span> <span class="st">"SOC"</span>, </span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">type =</span> <span class="dv">1</span>, </span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>          <span class="at">nlim =</span> <span class="dv">2</span>,</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">col =</span> <span class="st">"gray"</span>, </span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">Page =</span> <span class="cn">NULL</span>, <span class="at">sample =</span> <span class="cn">NULL</span>, </span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>          <span class="at">scatter =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>          <span class="at">gtitle =</span> <span class="st">"Scatter plot: "</span>, <span class="at">theme =</span> <span class="st">"Default"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[1]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[2]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-15-2.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[3]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-15-3.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[4]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-15-4.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Generate Scatter plot for all the numerical variables</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ExpNumViz</span>(df,</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">target =</span> <span class="st">"NLCD"</span>, </span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>          <span class="at">type =</span> <span class="dv">1</span>, <span class="at">nlim =</span> <span class="dv">2</span>,</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"red"</span>, <span class="st">"green"</span>, <span class="st">"blue"</span>), </span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">Page =</span> <span class="cn">NULL</span>, <span class="at">sample =</span> <span class="cn">NULL</span>, <span class="at">scatter =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">gtitle =</span> <span class="st">"Scatter plot: "</span>, <span class="at">theme =</span> <span class="st">"Default"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[1]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[2]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-16-2.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[3]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-16-3.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[4]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-16-4.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[5]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-16-5.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[6]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-16-6.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[7]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-16-7.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[8]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-16-8.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[9]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-16-9.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+[[10]]</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-16-10.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="quantile-quantile-plots" class="level4">
+<h4 class="anchored" data-anchor-id="quantile-quantile-plots">Quantile Quantile Plots</h4>
+<p>The <code>ExpOutQQ()</code> function generates quantile-quantile (QQ) plots to assess the normality of the data. QQ plots compare the quantiles of the data against the quantiles of a theoretical normal distribution. If the points in the QQ plot follow a straight line, it suggests that the data is normally distributed.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ExpOutQQ</span>(df, <span class="at">nlim=</span><span class="dv">10</span>, <span class="at">fname=</span><span class="cn">NULL</span>,<span class="at">Page=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>),<span class="at">sample=</span><span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>$`0`</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="01-06-05-eda-SmartEDA-r_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="create-html-eda-report" class="level3">
+<h3 class="anchored" data-anchor-id="create-html-eda-report">Create HTML EDA report</h3>
+<p>The <code>ExpReport()</code> function generates an HTML report summarizing the EDA results. This report includes visualizations, summary statistics, and other relevant information about the dataset.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span> (ggthemes)</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ExpReport</span>(df,<span class="at">Target=</span><span class="cn">NULL</span>,</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">label=</span><span class="st">"car"</span>,<span class="at">theme=</span><span class="fu">theme_foundation</span>(),</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>          <span class="at">op_file=</span><span class="st">"Samp.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="summary-and-conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="summary-and-conclusion">Summary and Conclusion</h2>
+<p>The {SmartEDA} package is a comprehensive tool for data exploration in R. Its combination of descriptive statistics, visualization tools, and automated reporting makes it an excellent choice for both beginners and advanced users. With <code>SmartEDA</code>, you can streamline your EDA process and focus more on interpreting the results and deriving insights.</p>
+</section>
+<section id="resources" class="level2">
+<h2 class="anchored" data-anchor-id="resources">Resources</h2>
+<ol type="1">
+<li><a href="https://daya6489.github.io/SmartEDA/reference/ExpReport.html">SmartEDA</a></li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./01-06-04-eda-skimr-r.html" class="pagination-link" aria-label="Data Exploration with {sikmr}">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Data Exploration with {sikmr}</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./01-07-00-functional-programming-introduction-r.html" class="pagination-link" aria-label="Introduction to Functional Programming">
+        <span class="nav-page-text">Introduction to Functional Programming</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© CC-By Zia Ahmed, Uppata Data Analytics, 2026</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>This page is built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
